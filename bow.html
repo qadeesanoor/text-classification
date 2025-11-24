@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLP Text Analyzer</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #fdf6ff;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+  }
+  .container {
+    max-width: 700px;
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    padding: 30px;
+  }
+  h1 { text-align: center; color: #6b21a8; }
+  textarea {
+    width: 100%;
+    height: 150px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    font-size: 16px;
+    resize: vertical;
+  }
+  .btn-group {
+    text-align: center;
+    margin: 20px 0;
+  }
+  button {
+    margin: 5px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+  }
+  #vocabBtn { background: #b57edc; color: white; }
+  #bowBtn { background: #f5deb3; color: black; }
+  #embedBtn { background: #333; color: white; }
+  button:hover { transform: scale(1.05); }
+  .output {
+    background: #f8f4ff;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: monospace;
+    white-space: pre-wrap;
+    border: 1px solid #ddd;
+  }
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>--NLP Text Analyzer-- </h1>
+    <textarea id="inputText" placeholder="Type or paste any text here..."></textarea>
+    <div class="btn-group">
+      <button id="vocabBtn">Vocabulary</button>
+      <button id="bowBtn">Bag of Words</button>
+      <button id="embedBtn">Word Embeddings</button>
+    </div>
+    <div class="output" id="outputBox">✨ Output will appear here...</div>
+  </div>
+
+<script>
+  const inputText = document.getElementById('inputText');
+  const outputBox = document.getElementById('outputBox');
+  const stopwords = ["is","am","are","was","were","to","for","and","in","on","of","the","a","an","by","with","it","this","that","as","at","be"];
+
+  function preprocess(text) {
+    return text.toLowerCase()
+      .replace(/[^a-z0-9\s]/g, "")
+      .split(/\s+/)
+      .filter(word => word && !stopwords.includes(word));
+  }
+
+  document.getElementById('vocabBtn').onclick = () => {
+    const words = preprocess(inputText.value);
+    const unique = [...new Set(words)];
+    outputBox.textContent = `🟣 Vocabulary (${unique.length} unique words):\n\n${unique.join(", ")}`;
+  };
+
+  document.getElementById('bowBtn').onclick = () => {
+    const words = preprocess(inputText.value);
+    const bow = {};
+    words.forEach(w => bow[w] = (bow[w] || 0) + 1);
+    let output = "🟡 Bag of Words (word frequency):\n\n";
+    for (const [word, count] of Object.entries(bow)) output += `${word}: ${count}\n`;
+    outputBox.textContent = output;
+  };
+
+  document.getElementById('embedBtn').onclick = () => {
+    const words = preprocess(inputText.value);
+    const unique = [...new Set(words)];
+    let output = "⚫ Word Embeddings (Simulated 3D vectors):\n\n";
+    unique.forEach(w => {
+      const vec = [Math.random().toFixed(3), Math.random().toFixed(3), Math.random().toFixed(3)];
+      output += `${w}: [${vec.join(", ")}]\n`;
+    });
+    outputBox.textContent = output;
+  };
+</script>
+</body>
+</html>
